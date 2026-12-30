@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ardha-matsyendrasana",
+    "name": "Ardha Matsyendrasana",
+    "it": "Mezza Torsione del Signore dei Pesci",
+    "category": "Torsioni",
+    "district": "Tronco e schiena",
+    "focus": "Rotazione vertebrale e mobilità scapolare",
+    "strengthens": ["Obliqui", "Multifidi", "Erettori spinali"],
+    "stretches": ["Glutei (lato della gamba flessa)", "Pettorali", "Gran dorsale"],
+    "organs": "Alternanza di compressione e decompressione sugli organi addominali",
+    "mtc": { "meridians": ["Fegato (LR)", "Cistifellea (GB)", "Stomaco (ST)"], "note": "Mobilità del centro" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "parivrtta-trikonasana",
+    "name": "Parivrtta Trikonasana",
+    "it": "Triangolo Ruotato",
+    "category": "Torsioni",
+    "district": "Tronco e gambe",
+    "focus": "Torsione toracica e stabilità pelvica",
+    "strengthens": ["Quadricipiti", "Glutei", "Obliqui", "Multifidi"],
+    "stretches": ["Ischiocrurali", "Gluteo (lato in torsione)", "Pettorali"],
+    "organs": "Azione rotatoria dolce sui visceri addominali",
+    "mtc": { "meridians": ["Cistifellea (GB)", "Fegato (LR)"], "note": "Drenaggio e rotazione" },
+    "adaptations": [],
+    "svg": ""
+  }
+]
