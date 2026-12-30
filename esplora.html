@@ -9,64 +9,229 @@
 <body>
   <main class="container">
     <h1 class="page-title">Esplora Asana</h1>
-    <p class="page-subtitle">Filtra per distretto corporeo e attiva o nascondi il layer tratteggiato dei meridiani MTC.</p>
+    <p class="page-subtitle">Cerca e filtra il catalogo modulare per categoria, muscoli coinvolti o meridiano MTC.</p>
 
-    <div class="filter-bar">
-      <button class="btn btn-outline btn-sm" data-filter="Tutti">Tutti</button>
-      <button class="btn btn-outline btn-sm" data-filter="Schiena">Schiena</button>
-      <button class="btn btn-outline btn-sm" data-filter="Gambe">Gambe</button>
-      <button class="btn btn-outline btn-sm" data-filter="Catena posteriore">Catena posteriore</button>
-      <label style="margin-left:auto; display:flex; align-items:center; gap:0.45rem; font-size:0.9rem; cursor:pointer;">
-        <input type="checkbox" id="toggleMtc" checked />
-        Mostra layer MTC
-      </label>
+    <div class="card" style="margin-bottom:1.5rem; padding:1rem;">
+      <div class="grid grid-3" style="gap:0.75rem; align-items:end;">
+        <div>
+          <label for="searchInput" style="font-size:0.82rem; color:var(--muted); display:block; margin-bottom:0.25rem;">Cerca</label>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Es. guerriero, glutei, vescica..."
+            style="width:100%; padding:0.55rem 0.75rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text);"
+          />
+        </div>
+
+        <div>
+          <label for="categoryFilter" style="font-size:0.82rem; color:var(--muted); display:block; margin-bottom:0.25rem;">Categoria</label>
+          <select
+            id="categoryFilter"
+            style="width:100%; padding:0.55rem 0.75rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text);"
+          >
+            <option value="Tutte">Tutte le categorie</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="meridianFilter" style="font-size:0.82rem; color:var(--muted); display:block; margin-bottom:0.25rem;">Meridiano MTC</label>
+          <select
+            id="meridianFilter"
+            style="width:100%; padding:0.55rem 0.75rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text);"
+          >
+            <option value="Tutti">Tutti i meridiani</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-bar" style="margin-top:0.9rem; margin-bottom:0; justify-content:space-between;">
+        <span id="resultsCount" style="font-size:0.85rem; color:var(--muted);">Caricamento catalogo...</span>
+        <div style="display:flex; align-items:center; gap:0.9rem; flex-wrap:wrap;">
+          <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.88rem; cursor:pointer;">
+            <input type="checkbox" id="toggleMtc" checked />
+            Mostra layer MTC
+          </label>
+          <button class="btn btn-outline btn-sm" id="resetFilters">Azzera filtri</button>
+        </div>
+      </div>
     </div>
 
-    <div class="grid grid-2" id="asanaGrid"></div>
+    <div class="grid grid-2" id="asanaGrid">
+      <div class="card" style="grid-column:1 / -1; text-align:center; color:var(--muted);">Caricamento posizioni da <code>data/</code>...</div>
+    </div>
   </main>
 
   <script src="layout.js"></script>
   <script src="data.js"></script>
   <script>
     const grid = document.getElementById("asanaGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const meridianFilter = document.getElementById("meridianFilter");
     const toggleMtc = document.getElementById("toggleMtc");
-    let currentFilter = "Tutti";
+    const resultsCount = document.getElementById("resultsCount");
+    const resetBtn = document.getElementById("resetFilters");
 
-    function render() {
-      const list = currentFilter === "Tutti" ? ASANAS : ASANAS.filter(a => a.district === currentFilter);
-      grid.innerHTML = list.map(a => `
-        <article class="card">
-          <div class="svg-box" style="margin-bottom:1rem;">${a.svg}</div>
-          <div style="display:flex; justify-content:space-between; align-items:start; gap:0.5rem;">
-            <div>
-              <h3>${a.name}</h3>
-              <p style="color:var(--muted); font-size:0.9rem;">${a.it}</p>
-            </div>
-            <span class="pill">${a.district}</span>
-          </div>
-          <p style="margin-top:0.8rem; font-size:0.92rem;"><strong>Focus:</strong> ${a.focus}</p>
-          <p style="font-size:0.92rem;"><strong>Muscoli:</strong> ${a.muscles}</p>
-          <p class="mtc-text" style="font-size:0.88rem; color:var(--mtc); margin-top:0.4rem;"><strong>MTC:</strong> ${a.mtc}</p>
-        </article>
-      `).join("");
-      applyMtc();
+    let allAsanas = [];
+
+    const getMeridians = (a) => (a.mtc && Array.isArray(a.mtc.meridians) ? a.mtc.meridians : []);
+
+    const getMtcNote = (a) => {
+      if (!a.mtc) return "";
+      return typeof a.mtc === "string" ? a.mtc : (a.mtc.note || "");
+    };
+
+    function populateFilters() {
+      const mappedOrder = typeof CATEGORY_MAP === "object" ? Object.values(CATEGORY_MAP) : [];
+      const foundCategories = [...new Set(allAsanas.map(a => a.category).filter(Boolean))];
+      const orderedCategories = [
+        ...mappedOrder.filter(cat => foundCategories.includes(cat)),
+        ...foundCategories.filter(cat => !mappedOrder.includes(cat)).sort()
+      ];
+
+      categoryFilter.innerHTML = `<option value="Tutte">Tutte le categorie</option>`;
+      orderedCategories.forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        categoryFilter.appendChild(opt);
+      });
+
+      const meridians = [...new Set(allAsanas.flatMap(getMeridians))].sort();
+      meridianFilter.innerHTML = `<option value="Tutti">Tutti i meridiani</option>`;
+      meridians.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        meridianFilter.appendChild(opt);
+      });
     }
 
-    function applyMtc() {
+    function applyMtcVisibility() {
       const show = toggleMtc.checked;
-      document.querySelectorAll(".mtc-layer, .mtc-text").forEach(el => {
+      document.querySelectorAll(".mtc-layer, .mtc-block").forEach(el => {
         el.style.display = show ? "" : "none";
       });
     }
 
-    document.querySelectorAll("[data-filter]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentFilter = btn.dataset.filter;
-        render();
+    function renderSvg(a) {
+      if (a.svg && a.svg.trim()) return a.svg;
+      return `
+        <div style="text-align:center; color:var(--muted); font-size:0.82rem; padding:1.2rem 0.5rem;">
+          <div style="font-size:1.3rem; opacity:0.45; margin-bottom:0.2rem;">◯</div>
+          SVG in arrivo
+        </div>
+      `;
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categoryFilter.value;
+      const mer = meridianFilter.value;
+
+      const filtered = allAsanas.filter(a => {
+        const meridians = getMeridians(a);
+        const matchCat = cat === "Tutte" || a.category === cat;
+        const matchMer = mer === "Tutti" || meridians.includes(mer);
+        if (!matchCat || !matchMer) return false;
+        if (!q) return true;
+
+        const haystack = [
+          a.name,
+          a.it,
+          a.category,
+          a.district,
+          a.focus,
+          a.organs,
+          ...(a.strengthens || []),
+          ...(a.stretches || []),
+          ...meridians,
+          getMtcNote(a)
+        ].join(" ").toLowerCase();
+
+        return haystack.includes(q);
       });
+
+      resultsCount.textContent = `Mostrando ${filtered.length} di ${allAsanas.length} posizioni`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card" style="grid-column:1 / -1; text-align:center; color:var(--muted);">Nessuna posizione trovata con questi filtri.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => {
+        const strengthens = (a.strengthens || []).join(", ") || "—";
+        const stretches = (a.stretches || []).join(", ") || "—";
+        const meridians = getMeridians(a);
+        const mtcNote = getMtcNote(a);
+        const detailUrl = `asana.html?id=${encodeURIComponent(a.id)}`;
+
+        return `
+          <article class="card" style="display:flex; flex-direction:column; gap:0.7rem;">
+            <a href="${detailUrl}" class="svg-box" style="display:block; text-decoration:none;">${renderSvg(a)}</a>
+
+            <div style="display:flex; justify-content:space-between; align-items:start; gap:0.5rem;">
+              <div>
+                <h3 style="line-height:1.25;"><a href="${detailUrl}" style="color:inherit; text-decoration:none;">${a.name}</a></h3>
+                <p style="color:var(--muted); font-size:0.9rem;">${a.it}</p>
+              </div>
+              <span class="pill" style="white-space:nowrap;">${a.district || a.category}</span>
+            </div>
+
+            <div>
+              <span class="pill asana">${a.category || "Asana"}</span>
+            </div>
+
+            <p style="font-size:0.9rem;"><strong>Focus:</strong> ${a.focus || "—"}</p>
+            <p style="font-size:0.88rem;"><strong>Rafforza:</strong> ${strengthens}</p>
+            <p style="font-size:0.88rem;"><strong>Allunga:</strong> ${stretches}</p>
+            <p style="font-size:0.86rem; color:var(--muted);"><strong>Organi e respiro:</strong> ${a.organs || "—"}</p>
+
+            <div class="mtc-block" style="margin-top:auto; padding-top:0.65rem; border-top:1px solid var(--border); font-size:0.86rem;">
+              <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.35rem;">
+                ${meridians.map(m => `<span class="pill mtc">${m}</span>`).join("")}
+              </div>
+              ${mtcNote ? `<p style="color:var(--mtc);">${mtcNote}</p>` : ""}
+            </div>
+
+            <div style="padding-top:0.25rem;">
+              <a href="${detailUrl}" class="btn btn-outline btn-sm">Apri scheda</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      applyMtcVisibility();
+    }
+
+    async function init() {
+      try {
+        allAsanas = await AtlasStore.loadAsanas();
+        populateFilters();
+        render();
+      } catch (err) {
+        console.error(err);
+        resultsCount.textContent = "Errore di caricamento";
+        grid.innerHTML = `
+          <div class="card" style="grid-column:1 / -1; text-align:center; color:var(--muted);">
+            Impossibile caricare il catalogo da <code>data/index.json</code>. Verifica che la cartella <code>data/</code> e i file JSON siano pubblicati.
+          </div>
+        `;
+      }
+    }
+
+    searchInput.addEventListener("input", render);
+    categoryFilter.addEventListener("change", render);
+    meridianFilter.addEventListener("change", render);
+    toggleMtc.addEventListener("change", applyMtcVisibility);
+    resetBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      categoryFilter.value = "Tutte";
+      meridianFilter.value = "Tutti";
+      render();
     });
-    toggleMtc.addEventListener("change", applyMtc);
-    render();
+
+    init();
   </script>
 </body>
 </html>
