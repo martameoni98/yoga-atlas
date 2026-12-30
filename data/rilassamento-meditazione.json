@@ -1,0 +1,44 @@
+[
+  {
+    "id": "savasana",
+    "name": "Savasana",
+    "it": "Posizione del Cadavere / Rilassamento Finale",
+    "category": "Rilassamento e meditazione",
+    "district": "Globale",
+    "focus": "Integrazione neuromuscolare e rilascio del tono basale",
+    "strengthens": ["Nessuno"],
+    "stretches": ["Nessuno specifico (rilascio passivo)"],
+    "organs": "Riduzione della frequenza cardiaca e respiratoria, recupero autonomico",
+    "mtc": { "meridians": ["Cuore (HT)", "Reni (KI)", "Milza (SP)"], "note": "Equilibrio e assimilazione" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "balasana-restorative",
+    "name": "Balasana (Variante Supportata)",
+    "it": "Bambino con Bolster",
+    "category": "Rilassamento e meditazione",
+    "district": "Schiena e spalle",
+    "focus": "Decompressione assistita del rachide e del diaframma posteriore",
+    "strengthens": ["Nessuno rilevante"],
+    "stretches": ["Gran dorsale", "Erettori lombari", "Caviglie"],
+    "organs": "Espansione costale posteriore e calo dell'attivazione simpatica",
+    "mtc": { "meridians": ["Vescica (BL)", "Reni (KI)"], "note": "Riposo protetto" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "siddhasana",
+    "name": "Siddhasana",
+    "it": "Posizione del Saggio / Perfetta",
+    "category": "Rilassamento e meditazione",
+    "district": "Postura seduta",
+    "focus": "Allineamento del bacino con talloni in linea",
+    "strengthens": ["Erettori spinali"],
+    "stretches": ["Adduttori", "Flessori dell'anca (lieve)"],
+    "organs": "Riduce lo sforzo lombare nelle sedute lunghe",
+    "mtc": { "meridians": ["Concezione (CV)", "Governatore (GV)", "Reni (KI)"], "note": "Asse centrale" },
+    "adaptations": [],
+    "svg": ""
+  }
+]
