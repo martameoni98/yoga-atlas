@@ -1,0 +1,44 @@
+[
+  {
+    "id": "bhujangasana",
+    "name": "Bhujangasana",
+    "it": "Posizione del Cobra",
+    "category": "Estensioni all'indietro / apertura del torace",
+    "district": "Schiena",
+    "focus": "Mobilità in estensione dorsale e lombare bassa",
+    "strengthens": ["Erettori spinali", "Multifidi", "Glutei"],
+    "stretches": ["Retto addominale", "Pettorali", "Flessori anteriori delle spalle"],
+    "organs": "Stimolo meccanico anteriore e apertura respiratoria apicale",
+    "mtc": { "meridians": ["Concezione (CV)", "Reni (KI)"], "note": "Vitalità e tono dorsale" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "ustrasana",
+    "name": "Ustrasana",
+    "it": "Posizione del Cammello",
+    "category": "Estensioni all'indietro / apertura del torace",
+    "district": "Torace e catena anteriore",
+    "focus": "Estensione verticale della colonna con apertura frontale",
+    "strengthens": ["Glutei", "Erettori spinali", "Quadricipiti (tenuta)"],
+    "stretches": ["Retto addominale", "Ileo-psoas", "Pettorali", "Deltoidi anteriori"],
+    "organs": "Ampia espansione toracica e diaframmatica anteriore",
+    "mtc": { "meridians": ["Stomaco (ST)", "Concezione (CV)", "Cuore (HT)"], "note": "Apertura frontale e coraggio" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "setu-bandha-sarvangasana",
+    "name": "Setu Bandha Sarvangasana",
+    "it": "Posizione del Ponte",
+    "category": "Estensioni all'indietro / apertura del torace",
+    "district": "Schiena e glutei",
+    "focus": "Estensione controllata dell'anca e tono posteriore",
+    "strengthens": ["Glutei", "Ischiocrurali", "Erettori spinali", "Trasverso"],
+    "stretches": ["Ileo-psoas", "Retto femorale", "Pettorali"],
+    "organs": "Apertura toracica e lieve compressione cervicale/tiroidea",
+    "mtc": { "meridians": ["Concezione (CV)", "Vescica (BL)"], "note": "Sostegno e apertura" },
+    "adaptations": [],
+    "svg": ""
+  }
+]
