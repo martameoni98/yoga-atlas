@@ -1,0 +1,11 @@
+[
+  { "id": "in-piedi", "label": "In piedi", "file": "data/in-piedi.json" },
+  { "id": "equilibrio", "label": "Equilibrio (gambe e braccia)", "file": "data/equilibrio.json" },
+  { "id": "piegamenti-avanti", "label": "Piegamenti in avanti", "file": "data/piegamenti-avanti.json" },
+  { "id": "estensioni", "label": "Estensioni all'indietro / apertura del torace", "file": "data/estensioni.json" },
+  { "id": "torsioni", "label": "Torsioni", "file": "data/torsioni.json" },
+  { "id": "apertura-anche", "label": "Apertura delle anche", "file": "data/apertura-anche.json" },
+  { "id": "sedute-transizione", "label": "Sedute e di base / transizione", "file": "data/sedute-transizione.json" },
+  { "id": "inversioni", "label": "Inversioni", "file": "data/inversioni.json" },
+  { "id": "rilassamento-meditazione", "label": "Rilassamento e meditazione", "file": "data/rilassamento-meditazione.json" }
+]
