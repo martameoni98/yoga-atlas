@@ -260,65 +260,6 @@ const ASANAS = [
     svg: ""
   }
 ];
-
-const DEFAULT_PRACTICES = [
-  {
-    id: "mattina-radice",
-    title: "Risveglio & Radicamento",
-    tag: "Energetico",
-    moment: "Mattina",
-    duration: 15,
-    asana: 8,
-    pranayama: 4,
-    meditazione: 3,
-    benefits: "Mobilità spinale, attivazione gambe, respiro chiaro",
-    steps: [
-      { label: "Respiro diaframmatico", duration: 180, type: "pranayama" },
-      { label: "Adho Mukha Svanasana", duration: 240, type: "asana" },
-      { label: "Virabhadrasana II", duration: 240, type: "asana" },
-      { label: "Ascolto seduto", duration: 180, type: "meditazione" }
-    ]
-  },
-  {
-    id: "sera-decompressione",
-    title: "Decompressione Serale",
-    tag: "Restorative / Yin",
-    moment: "Sera",
-    duration: 12,
-    asana: 6,
-    pranayama: 3,
-    meditazione: 3,
-    benefits: "Scarico lombare, calo simpatico, qualità del sonno",
-    steps: [
-      { label: "Balasana", duration: 240, type: "asana" },
-      { label: "Setu Bandhasana morbido", duration: 180, type: "asana" },
-      { label: "Espirazione prolungata 4-6", duration: 180, type: "pranayama" },
-      { label: "Body scan finale", duration: 180, type: "meditazione" }
-    ]
-  }
-];
-
-const AtlasStore = {
-  getHistory() {
-    return JSON.parse(localStorage.getItem("yoga_atlas_v3_history") || "[]");
-  },
-  addHistory(entry) {
-    const list = this.getHistory();
-    list.unshift({ ...entry, date: new Date().toISOString() });
-    localStorage.setItem("yoga_atlas_v3_history", JSON.stringify(list));
-  },
-  getCustomPractices() {
-    return JSON.parse(localStorage.getItem("yoga_atlas_v3_custom_practices") || "[]");
-  },
-  saveCustomPractice(practice) {
-    const list = this.getCustomPractices();
-    list.push({ ...practice, custom: true, id: "custom-" + Date.now() });
-    localStorage.setItem("yoga_atlas_v3_custom_practices", JSON.stringify(list));
-  },
-  getAllPractices() {
-    return [...DEFAULT_PRACTICES, ...this.getCustomPractices()];
-  }
-};
 {
     id: "dandasana",
     name: "Dandasana",
@@ -578,7 +519,7 @@ const AtlasStore = {
     organs: "Decompressione spinale e massaggio dolce dei visceri",
     mtc: { meridians: ["Fegato (LR)", "Cistifellea (GB)"], note: "Scioglimento finale del tronco" },
     svg: ""
-  }
+  },
 {
     id: "bakasana",
     name: "Bakasana",
@@ -1359,3 +1300,61 @@ const AtlasStore = {
     mtc: { meridians: ["Vescica (BL)", "Reni (KI)", "Concezione (CV)"], note: "Raccolta finale" },
     svg: ""
   }
+const DEFAULT_PRACTICES = [
+  {
+    id: "mattina-radice",
+    title: "Risveglio & Radicamento",
+    tag: "Energetico",
+    moment: "Mattina",
+    duration: 15,
+    asana: 8,
+    pranayama: 4,
+    meditazione: 3,
+    benefits: "Mobilità spinale, attivazione gambe, respiro chiaro",
+    steps: [
+      { label: "Respiro diaframmatico", duration: 180, type: "pranayama" },
+      { label: "Adho Mukha Svanasana", duration: 240, type: "asana" },
+      { label: "Virabhadrasana II", duration: 240, type: "asana" },
+      { label: "Ascolto seduto", duration: 180, type: "meditazione" }
+    ]
+  },
+  {
+    id: "sera-decompressione",
+    title: "Decompressione Serale",
+    tag: "Restorative / Yin",
+    moment: "Sera",
+    duration: 12,
+    asana: 6,
+    pranayama: 3,
+    meditazione: 3,
+    benefits: "Scarico lombare, calo simpatico, qualità del sonno",
+    steps: [
+      { label: "Balasana", duration: 240, type: "asana" },
+      { label: "Setu Bandhasana morbido", duration: 180, type: "asana" },
+      { label: "Espirazione prolungata 4-6", duration: 180, type: "pranayama" },
+      { label: "Body scan finale", duration: 180, type: "meditazione" }
+    ]
+  }
+];
+
+const AtlasStore = {
+  getHistory() {
+    return JSON.parse(localStorage.getItem("yoga_atlas_v3_history") || "[]");
+  },
+  addHistory(entry) {
+    const list = this.getHistory();
+    list.unshift({ ...entry, date: new Date().toISOString() });
+    localStorage.setItem("yoga_atlas_v3_history", JSON.stringify(list));
+  },
+  getCustomPractices() {
+    return JSON.parse(localStorage.getItem("yoga_atlas_v3_custom_practices") || "[]");
+  },
+  saveCustomPractice(practice) {
+    const list = this.getCustomPractices();
+    list.push({ ...practice, custom: true, id: "custom-" + Date.now() });
+    localStorage.setItem("yoga_atlas_v3_custom_practices", JSON.stringify(list));
+  },
+  getAllPractices() {
+    return [...DEFAULT_PRACTICES, ...this.getCustomPractices()];
+  }
+};
