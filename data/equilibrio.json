@@ -1,0 +1,58 @@
+[
+  {
+    "id": "vrksasana",
+    "name": "Vrksasana",
+    "it": "Posizione dell'Albero",
+    "category": "Equilibrio (gambe e braccia)",
+    "district": "Equilibrio e anche",
+    "focus": "Stabilità della caviglia, bacino e attenzione",
+    "strengthens": ["Tibiali e muscoli intrinseci del piede", "Gluteo medio", "Core"],
+    "stretches": ["Adduttori / intrarotatori (in apertura d'anca)"],
+    "organs": "Regolazione del ritmo respiratorio tramite focus visivo",
+    "mtc": { "meridians": ["Reni (KI)", "Fegato (LR)"], "note": "Radicamento e calma mentale" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "virabhadrasana-3",
+    "name": "Virabhadrasana III",
+    "it": "Guerriero III",
+    "category": "Equilibrio (gambe e braccia)",
+    "district": "Catena posteriore",
+    "focus": "Equilibrio monopodalico e controllo del bacino",
+    "strengthens": ["Gluteo medio e grande", "Ischiocrurali (stabilità)", "Erettori spinali", "Core"],
+    "stretches": ["Ischiocrurali (gamba sollevata, con controllo)"],
+    "organs": "Richiede propriocezione fine e respiro calmo",
+    "mtc": { "meridians": ["Vescica (BL)", "Reni (KI)"], "note": "Asse orizzontale e concentrazione" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "bakasana",
+    "name": "Bakasana",
+    "it": "Posizione del Corvo",
+    "category": "Equilibrio (gambe e braccia)",
+    "district": "Spalle e core",
+    "focus": "Compressione del core, controllo del baricentro e forza di spinta",
+    "strengthens": ["Dentato anteriore", "Deltoidi anteriori", "Tricipiti", "Retto e trasverso dell'addome", "Flessori dell'anca"],
+    "stretches": ["Polsi (in estensione controllata)", "Parte alta del dorso"],
+    "organs": "Attivazione intensa del diaframma e della parete addominale",
+    "mtc": { "meridians": ["Polmone (LU)", "Pericardio (PC)", "Stomaco (ST)"], "note": "Centro, spinta e lucidità" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "chaturanga-dandasana",
+    "name": "Chaturanga Dandasana",
+    "it": "Bastone a Quattro Appoggi",
+    "category": "Equilibrio (gambe e braccia)",
+    "district": "Arti superiori e core",
+    "focus": "Forza eccentrica e concentrica di spinta",
+    "strengthens": ["Pettorali", "Tricipiti", "Deltoidi anteriori", "Core"],
+    "stretches": ["Flessori dell'anca (in tenuta)"],
+    "organs": "Elevato impegno muscolare e respiratorio",
+    "mtc": { "meridians": ["Polmone (LU)", "Pericardio (PC)"], "note": "Tono e centratura" },
+    "adaptations": [],
+    "svg": ""
+  }
+]
