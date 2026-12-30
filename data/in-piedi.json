@@ -1,0 +1,72 @@
+[
+  {
+    "id": "tadasana",
+    "name": "Tadasana",
+    "it": "Posizione della Montagna",
+    "category": "In piedi",
+    "district": "Postura globale",
+    "focus": "Allineamento, radicamento e tono posturale",
+    "strengthens": ["Quadricipiti", "Glutei", "Core profondo", "Erettori spinali"],
+    "stretches": ["Fascia plantare (lieve)", "Catena anteriore (con apertura toracica)"],
+    "organs": "Favorisce una ventilazione polmonare più uniforme e riduce la compressione addominale da seduti",
+    "mtc": { "meridians": ["Reni (KI)", "Vescica (BL)"], "note": "Asse verticale e radicamento" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "urdhva-hastasana",
+    "name": "Urdhva Hastasana",
+    "it": "Saluto verso l'Alto",
+    "category": "In piedi",
+    "district": "Spalle e dorso",
+    "focus": "Estensione toracica e mobilità scapolare",
+    "strengthens": ["Deltoidi", "Dentato anteriore", "Core"],
+    "stretches": ["Gran dorsale", "Intercostali", "Pettorali"],
+    "organs": "Espande la gabbia toracica e stimola il diaframma",
+    "mtc": { "meridians": ["Polmone (LU)", "Cuore (HT)"], "note": "Apertura della loggia toracica" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "virabhadrasana-1",
+    "name": "Virabhadrasana I",
+    "it": "Guerriero I",
+    "category": "In piedi",
+    "district": "Gambe e anche",
+    "focus": "Forza degli arti inferiori ed estensione dell'anca posteriore",
+    "strengthens": ["Quadricipiti", "Glutei", "Adduttori", "Deltoidi"],
+    "stretches": ["Ileo-psoas (gamba dietro)", "Gastrocnemio/soleo (gamba dietro)", "Intercostali"],
+    "organs": "Apertura toracica e attivazione circolatoria periferica",
+    "mtc": { "meridians": ["Stomaco (ST)", "Fegato (LR)"], "note": "Direzione e spinta" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "virabhadrasana-2",
+    "name": "Virabhadrasana II",
+    "it": "Guerriero II",
+    "category": "In piedi",
+    "district": "Gambe",
+    "focus": "Resistenza, apertura pelvica e stabilità",
+    "strengthens": ["Quadricipiti", "Gluteo medio", "Deltoidi", "Core"],
+    "stretches": ["Adduttori (gamba anteriore)", "Pettorali (apertura)"],
+    "organs": "Sostiene il ritmo respiratorio in tenuta statica",
+    "mtc": { "meridians": ["Milza (SP)", "Fegato (LR)"], "note": "Stabilità laterale e focus" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "utthita-trikonasana",
+    "name": "Utthita Trikonasana",
+    "it": "Posizione del Triangolo Esteso",
+    "category": "In piedi",
+    "district": "Gambe e fianchi",
+    "focus": "Allungamento laterale e stabilità dell'anca",
+    "strengthens": ["Quadricipiti", "Gluteo medio", "Obliqui", "Core"],
+    "stretches": ["Ischiocrurali", "Adduttori", "Quadrato dei lombi", "Intercostali"],
+    "organs": "Mobilità laterale del tronco con lieve torsione",
+    "mtc": { "meridians": ["Cistifellea (GB)", "Fegato (LR)"], "note": "Linea laterale del corpo" },
+    "adaptations": [],
+    "svg": ""
+  }
+]
