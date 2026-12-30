@@ -1,0 +1,44 @@
+[
+  {
+    "id": "sarvangasana",
+    "name": "Salamba Sarvangasana",
+    "it": "Candela / Inversione sulle Spalle",
+    "category": "Inversioni",
+    "district": "Tronco e collo",
+    "focus": "Inversione controllata con supporto scapolare",
+    "strengthens": ["Core", "Glutei", "Erettori dorsali (stabilizzazione)"],
+    "stretches": ["Erettori cervicali/dorsali alti", "Trapezio superiore (con attenzione)"],
+    "organs": "Ritorno venoso dagli arti inferiori e compressione anteriore del collo",
+    "mtc": { "meridians": ["Concezione (CV)", "Polmone (LU)", "Reni (KI)"], "note": "Raccolta e calma" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "halasana",
+    "name": "Halasana",
+    "it": "Posizione dell'Aratro",
+    "category": "Inversioni",
+    "district": "Catena posteriore",
+    "focus": "Flessione spinale invertita e allungamento posteriore",
+    "strengthens": ["Retto addominale (controllo in discesa)"],
+    "stretches": ["Erettori spinali", "Ischiocrurali", "Polpacci", "Trapezio"],
+    "organs": "Compressione addominale e cervicale moderata con respiro lento",
+    "mtc": { "meridians": ["Vescica (BL)", "Governatore (GV)"], "note": "Chiusura profonda" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "sirsasana",
+    "name": "Sirsasana",
+    "it": "Verticale sulla Testa",
+    "category": "Inversioni",
+    "district": "Core e spalle",
+    "focus": "Allineamento verticale invertito con scarico del collo",
+    "strengthens": ["Core profondo", "Dentato anteriore", "Erettori spinali", "Glutei"],
+    "stretches": ["Flessori dell'anca (in allineamento)"],
+    "organs": "Modifica temporanea della pressione idrostatica e ritorno venoso",
+    "mtc": { "meridians": ["Governatore (GV)", "Reni (KI)"], "note": "Asse alto e concentrazione" },
+    "adaptations": [],
+    "svg": ""
+  }
+]
