@@ -1,0 +1,44 @@
+[
+  {
+    "id": "uttanasana",
+    "name": "Uttanasana",
+    "it": "Piegamento in Avanti in Piedi",
+    "category": "Piegamenti in avanti",
+    "district": "Catena posteriore",
+    "focus": "Allungamento posteriore e scarico nervoso",
+    "strengthens": ["Flessori dell'anca (controllo)", "Quadricipiti (stabilità rotulea)"],
+    "stretches": ["Ischiocrurali", "Polpacci", "Erettori spinali"],
+    "organs": "Compressione dolce sull'addome con possibile stimolo peristaltico",
+    "mtc": { "meridians": ["Vescica (BL)", "Reni (KI)"], "note": "Linea posteriore completa" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "paschimottanasana",
+    "name": "Paschimottanasana",
+    "it": "Piegamento in Avanti da Seduti",
+    "category": "Piegamenti in avanti",
+    "district": "Catena posteriore",
+    "focus": "Allungamento posteriore e calma del sistema nervoso",
+    "strengthens": ["Flessori dell'anca (controllo)", "Trasverso addominale (in chiusura)"],
+    "stretches": ["Ischiocrurali", "Polpacci", "Erettori spinali", "Gran dorsale"],
+    "organs": "Compressione dolce dei visceri addominali con possibile stimolo digestivo",
+    "mtc": { "meridians": ["Vescica (BL)", "Reni (KI)"], "note": "Chiusura posteriore e introspezione" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "janu-sirsasana",
+    "name": "Janu Sirsasana",
+    "it": "Testa al Ginocchio",
+    "category": "Piegamenti in avanti",
+    "district": "Catena posteriore e anche",
+    "focus": "Allungamento asimmetrico e mobilità dell'anca piegata",
+    "strengthens": ["Erettori spinali (stabilizzazione)", "Core"],
+    "stretches": ["Ischiocrurali (gamba estesa)", "Adduttori", "Quadrato dei lombi"],
+    "organs": "Stimolo asimmetrico sui fianchi e sul pavimento pelvico",
+    "mtc": { "meridians": ["Fegato (LR)", "Reni (KI)", "Vescica (BL)"], "note": "Equilibrio tra lato interno e posteriore" },
+    "adaptations": [],
+    "svg": ""
+  }
+]
