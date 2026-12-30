@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratiche Pronte — Yoga Atlas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1 class="page-title">Pratiche Pronte</h1>
+    <p class="page-subtitle">Scegli una sequenza pronta o salva una tua pratica personale da avviare nel timer.</p>
+
+    <div class="filter-bar">
+      <button class="btn btn-outline btn-sm" data-moment="Tutti">Tutte</button>
+      <button class="btn btn-outline btn-sm" data-moment="Mattina">Mattina</button>
+      <button class="btn btn-outline btn-sm" data-moment="Sera">Sera</button>
+      <button class="btn btn-outline btn-sm" data-moment="Personali">Solo personali</button>
+    </div>
+
+    <div class="grid grid-2" id="practicesGrid" style="margin-bottom:2.5rem;"></div>
+
+    <section class="card">
+      <h3 style="margin-bottom:0.8rem;">Crea una pratica personale</h3>
+      <form id="customForm" class="grid grid-3" style="align-items:end;">
+        <div>
+          <label style="font-size:0.85rem; color:var(--muted);">Titolo</label>
+          <input required id="pTitle" placeholder="Es. Pausa scrivania" style="width:100%; padding:0.55rem; border:1px solid var(--border); border-radius:8px;" />
+        </div>
+        <div>
+          <label style="font-size:0.85rem; color:var(--muted);">Momento</label>
+          <select id="pMoment" style="width:100%; padding:0.55rem; border:1px solid var(--border); border-radius:8px;">
+            <option>Mattina</option>
+            <option>Pomeriggio</option>
+            <option>Sera</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.85rem; color:var(--muted);">Durata (min)</label>
+          <input type="number" min="3" value="10" id="pDuration" style="width:100%; padding:0.55rem; border:1px solid var(--border); border-radius:8px;" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Salva pratica</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="layout.js"></script>
+  <script src="data.js"></script>
+  <script>
+    const grid = document.getElementById("practicesGrid");
+    let momentFilter = "Tutti";
+
+    function render() {
+      let list = AtlasStore.getAllPractices();
+      if (momentFilter === "Personali") list = list.filter(p => p.custom);
+      else if (momentFilter !== "Tutti") list = list.filter(p => p.moment === momentFilter);
+
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div style="display:flex; justify-content:space-between; gap:0.5rem; margin-bottom:0.5rem;">
+            <span class="pill active">${p.tag || "Personale"}</span>
+            <span class="pill">${p.moment} · ${p.duration} min</span>
+          </div>
+          <h3>${p.title}</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin:0.4rem 0 0.9rem;">${p.benefits || "Sequenza personalizzata"}</p>
+          <a class="btn btn-primary btn-sm" href="attiva.html?id=${encodeURIComponent(p.id)}">Avvia pratica</a>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll("[data-moment]").forEach(b => {
+      b.addEventListener("click", () => { momentFilter = b.dataset.moment; render(); });
+    });
+
+    document.getElementById("customForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const duration = Number(document.getElementById("pDuration").value) || 10;
+      AtlasStore.saveCustomPractice({
+        title: document.getElementById("pTitle").value.trim(),
+        moment: document.getElementById("pMoment").value,
+        tag: "Personale",
+        duration,
+        asana: Math.round(duration * 0.5),
+        pranayama: Math.round(duration * 0.25),
+        meditazione: Math.round(duration * 0.25),
+        benefits: "Sequenza creata da te",
+        steps: [{ label: "Pratica libera", duration: duration * 60, type: "asana" }]
+      });
+      e.target.reset();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

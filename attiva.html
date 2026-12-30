@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratica Attiva — Yoga Atlas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container" style="max-width:640px;">
+    <h1 class="page-title" id="practiceTitle">Pratica Attiva</h1>
+    <p class="page-subtitle" id="stepLabel">Pronto per iniziare.</p>
+
+    <div class="card" style="text-align:center;">
+      <div class="timer-display" id="timer">00:00</div>
+      <div style="display:flex; justify-content:center; gap:0.65rem; flex-wrap:wrap; margin-top:1rem;">
+        <button class="btn btn-primary" id="startBtn">Avvia</button>
+        <button class="btn btn-outline" id="pauseBtn">Pausa</button>
+        <button class="btn btn-outline" id="finishBtn">Completa e salva</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="layout.js"></script>
+  <script src="data.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id");
+    const practice = AtlasStore.getAllPractices().find(p => p.id === id) || DEFAULT_PRACTICES[0];
+
+    document.getElementById("practiceTitle").textContent = practice.title;
+    const steps = practice.steps || [{ label: practice.title, duration: practice.duration * 60, type: "asana" }];
+    let stepIndex = 0;
+    let remaining = steps[0].duration;
+    let interval = null;
+
+    const timerEl = document.getElementById("timer");
+    const stepEl = document.getElementById("stepLabel");
+
+    function playBell() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 528;
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.6);
+      } catch {}
+    }
+
+    function updateUI() {
+      const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+      const s = String(remaining % 60).padStart(2, "0");
+      timerEl.textContent = `${m}:${s}`;
+      stepEl.textContent = `Step ${stepIndex + 1}/${steps.length}: ${steps[stepIndex].label}`;
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      if (interval) return;
+      playBell();
+      interval = setInterval(() => {
+        if (remaining > 0) {
+          remaining--;
+          updateUI();
+        } else if (stepIndex < steps.length - 1) {
+          stepIndex++;
+          remaining = steps[stepIndex].duration;
+          playBell();
+          updateUI();
+        } else {
+          clearInterval(interval);
+          interval = null;
+          playBell();
+        }
+      }, 1000);
+    });
+
+    document.getElementById("pauseBtn").addEventListener("click", () => {
+      clearInterval(interval);
+      interval = null;
+    });
+
+    document.getElementById("finishBtn").addEventListener("click", () => {
+      clearInterval(interval);
+      AtlasStore.addHistory({
+        title: practice.title,
+        asana: practice.asana || 0,
+        pranayama: practice.pranayama || 0,
+        meditazione: practice.meditazione || 0
+      });
+      location.href = "percorso.html";
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
