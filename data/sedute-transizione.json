@@ -1,0 +1,58 @@
+[
+  {
+    "id": "dandasana",
+    "name": "Dandasana",
+    "it": "Posizione del Bastone",
+    "category": "Sedute e di base / transizione",
+    "district": "Postura seduta",
+    "focus": "Allineamento del bacino, controllo del tronco e base per le sedute",
+    "strengthens": ["Flessori dell'anca", "Erettori spinali", "Core", "Quadricipiti"],
+    "stretches": ["Ischiocrurali (se con leggera flessione)", "Fascia plantare"],
+    "organs": "Sostiene l'asse addominale e favorisce una respirazione costale stabile",
+    "mtc": { "meridians": ["Vescica (BL)", "Reni (KI)", "Stomaco (ST)"], "note": "Asse verticale da seduti" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "sukhasana",
+    "name": "Sukhasana",
+    "it": "Posizione Facile",
+    "category": "Sedute e di base / transizione",
+    "district": "Postura seduta",
+    "focus": "Base accessibile per pranayama e meditazione",
+    "strengthens": ["Erettori spinali", "Core leggero"],
+    "stretches": ["Adduttori (lieve)", "Glutei esterni (lieve)"],
+    "organs": "Favorisce una respirazione diaframmatica fluida senza tensioni",
+    "mtc": { "meridians": ["Reni (KI)", "Fegato (LR)"], "note": "Semplicità e ascolto" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "adho-mukha-svanasana",
+    "name": "Adho Mukha Svanasana",
+    "it": "Cane a Testa in Giù",
+    "category": "Sedute e di base / transizione",
+    "district": "Catena posteriore",
+    "focus": "Decompressione spinale e stabilità scapolare",
+    "strengthens": ["Deltoidi", "Tricipiti", "Dentato anteriore", "Quadricipiti"],
+    "stretches": ["Ischiocrurali", "Gastrocnemio e soleo", "Gran dorsale"],
+    "organs": "Ritorno venoso facilitato e lieve inversione del baricentro",
+    "mtc": { "meridians": ["Vescica (BL)", "Reni (KI)"], "note": "Scarico della catena posteriore" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "marjaryasana-bitilasana",
+    "name": "Marjaryasana - Bitilasana",
+    "it": "Gatto / Mucca",
+    "category": "Sedute e di base / transizione",
+    "district": "Colonna vertebrale",
+    "focus": "Articolazione alternata di flessione ed estensione del rachide",
+    "strengthens": ["Multifidi", "Trasverso addominale (in flessione)"],
+    "stretches": ["Erettori spinali (in flessione)", "Retto addominale (in estensione)"],
+    "organs": "Sincronia tra respiro diaframmatico e movimento vertebrale",
+    "mtc": { "meridians": ["Governatore (GV)", "Concezione (CV)", "Vescica (BL)"], "note": "Circolazione lungo l'asse" },
+    "adaptations": [],
+    "svg": ""
+  }
+]
