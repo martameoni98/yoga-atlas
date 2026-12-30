@@ -1,0 +1,30 @@
+[
+  {
+    "id": "baddha-konasana",
+    "name": "Baddha Konasana",
+    "it": "Posizione della Farfalla / del Ciabattino",
+    "category": "Apertura delle anche",
+    "district": "Anche",
+    "focus": "Extrarotazione e abduzione dolce delle anche",
+    "strengthens": ["Extrarotatori profondi (in tenuta attiva)", "Erettori spinali"],
+    "stretches": ["Adduttori", "Pettineo", "Gracile"],
+    "organs": "Decompressione del bacino e attenzione al respiro perineale",
+    "mtc": { "meridians": ["Reni (KI)", "Fegato (LR)", "Milza (SP)"], "note": "Radicamento pelvico" },
+    "adaptations": [],
+    "svg": ""
+  },
+  {
+    "id": "upavistha-konasana",
+    "name": "Upavistha Konasana",
+    "it": "Angolo Seduto a Gambe Divaricate",
+    "category": "Apertura delle anche",
+    "district": "Interno coscia",
+    "focus": "Apertura dell'adduttore e controllo del bacino in anteroversione",
+    "strengthens": ["Flessori dell'anca", "Adduttori (tenuta)", "Core"],
+    "stretches": ["Adduttori (gracile, adduttore lungo/magno)", "Ischiocrurali mediali"],
+    "organs": "Spazio pelvico e respiro diaframmatico ampio",
+    "mtc": { "meridians": ["Fegato (LR)", "Milza (SP)", "Reni (KI)"], "note": "Linee energetiche mediali" },
+    "adaptations": [],
+    "svg": ""
+  }
+]
