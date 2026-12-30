@@ -1,3 +1,3 @@
-# yoga-atlas2
+# yoga-atlas
 Atlante di yoga e diario di pratica, per sostegno ai praticanti autonomi.
 https://martameoni98.github.io/yoga-atlas2/
